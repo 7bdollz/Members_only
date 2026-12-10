@@ -1,0 +1,44 @@
+<h1>
+    Sign up
+</h1>
+<form action="/signup" method="post">
+    <label for="firstname">
+        Firstname:<input type="text" name="firstname" placeholder="john">
+        <%if(errors?.firstname){%>
+            <small class="error">
+                <%=errors.firstname.message%>
+            </small>
+        <%}%>
+    </label>
+    <label for="lastname">
+        Lastname:<input type="text" name="lastname" placeholder="doe">
+        <%if(errors?.lastname){%>
+            <small class="error">
+                <%=errors.lastname.message%>
+            </small>
+        <%}%>
+    </label>
+    <label for="username">
+        Username:<input type="text" name="username" placeholder="your username">
+        <%if(errors?.username){%>
+            <small class="error">
+                <%=errors.username.message%>
+            </small>
+        <%}%>
+    </label>
+    <label for="password">
+        Password:<input type="password" name="password" placeholder="******">
+        <%if(errors?.password){%>
+            <small class="error">
+                <%=errors.password.message%>
+            </small>
+        <%}%>
+    </label>
+    <label for="password2">
+        Password:<input type="password" placeholder="retype your password" name="password2">
+    </label>
+    <%if(passwordError){%>
+        <p>passwords dont match</p>
+    <%}%>
+    <button type="submit">submit</button>
+</form>

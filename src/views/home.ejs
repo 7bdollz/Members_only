@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <header>Members only <p><%=user.username.toUpperCase()%></p></header>
+    <%if(!member){%>
+        <form action="/member" method="post">
+            <label for="passcode">
+                Input secret code to become a member:<input name="passcode" type="text" placeholder="1234">
+            </label>
+            <button type="submit">Send</button>
+        </form>
+    <%}%>
+    <%if(member && (!isAdmin)){%>
+        <form action="/isAdmin" method="post">
+            <label for="passcode">
+                Admin passcode:<input name="passcode" type="text" placeholder="passcode">
+            </label>
+            <button type="submit">Send</button>
+        </form>
+    <%}%>
+
+    <%if(messages){%>
+        <p>Messages:</p>
+        <%messages.forEach((message) => {%>
+            <h3><%= message.title %></h3>
+            <p><%=message.content%></p>
+            <%if(isAdmin){%>
+                <form action="/delete/<%=message.id%>" method="post">
+                    <button type="submit">delete</button>
+                    <%console.log(message.id)%>
+                </form>
+            <%}%>
+            <%if(user.member){%>
+                <p>sent by <%=message.username%></p>
+            <%}else{%>
+                <p>sent by anonymous</p>
+            <%}%>
+        <%})%>
+    <%}%>
+    <%if(user){%>
+        <form action="/sendmessage" method="post">
+            <label for="title">Title:
+                <input type="text" name="title" placeholder="message title">
+            </label>
+            <label for="content">
+                Content:<input type="text" name="content" id="content" placeholder="type your message body here">
+            </label>
+            <button type="submit">send</button>
+        </form>
+    <%}%>
+    <a href="/signup">sign up to send messages</a>
+    <a href="/login">already have an account?,login</a>
+    <%if(user){%>
+        <a href="/logout">Log out</a>
+    <%}%>
+</body>
+</html>

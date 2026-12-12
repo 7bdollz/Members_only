@@ -6,7 +6,9 @@
     <title>Home</title>
 </head>
 <body>
-    <header>Members only <p><%=user.username.toUpperCase()%></p></header>
+    <header>Members only <%if(user){%>
+        <p><%=user.username.toUpperCase()%></p></header>
+    <%}%>
     <%if(!member){%>
         <form action="/member" method="post">
             <label for="passcode">
@@ -35,7 +37,7 @@
                     <%console.log(message.id)%>
                 </form>
             <%}%>
-            <%if(user.member){%>
+            <%if(member){%>
                 <p>sent by <%=message.username%></p>
             <%}else{%>
                 <p>sent by anonymous</p>

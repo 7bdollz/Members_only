@@ -5,7 +5,7 @@ const {Pool} = pg
 const pool = new Pool({
     connectionString:process.env.CLUB_DATABASE,
     ssl: {
-        ca: fs.readFileSync("./ca.pem", "utf8"),
+        ca: fs.readFileSync("src/config/ca.pem", "utf8"),
         rejectUnauthorized: true,
     }
 })

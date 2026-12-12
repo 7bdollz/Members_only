@@ -6,7 +6,7 @@ CREATE TABLE messages (id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,user_id I
 
 const createTables=async()=>
 {
-    const client = pool.connect()
+    const client = await pool.connect()
     try
     {
         await client.query("BEGIN")
